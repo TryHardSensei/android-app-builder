@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09070f">
+<title>Ghostly</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #09070f;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.app {
+  width: 100%;
+  max-width: 390px;
+  text-align: center;
+}
+
+.logo {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  border-radius: 25px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 18px #8b42ff);
+}
+
+h1 {
+  font-size: 38px;
+  letter-spacing: 5px;
+  color: #c5a2ff;
+}
+
+.subtitle {
+  color: #aaa0b8;
+  margin: 12px 0 35px;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  margin-bottom: 14px;
+  border: 1px solid #38244f;
+  border-radius: 12px;
+  background: #171020;
+  color: white;
+  outline: none;
+}
+
+input:focus {
+  border-color: #9b5cff;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #8b42ff;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+button.secondary {
+  background: #21172e;
+  border: 1px solid #603c8c;
+}
+
+.switch {
+  margin-top: 24px;
+  color: #b99ae9;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.message {
+  margin-top: 16px;
+  color: #c5a2ff;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<img src="ghostly-logo.jpg" class="logo" alt="Ghostly logo">
+
+<h1>GHOSTLY</h1>
+<p class="subtitle">
+Your identity. Your thoughts. Your community.
+</p>
+
+<div id="login">
+<input type="email" placeholder="Email address">
+<input type="password" placeholder="Password">
+<button onclick="showMessage('Login system coming soon!')">
+Sign In
+</button>
+<button class="secondary" onclick="showRegister()">
+Create Account
+</button>
+</div>
+
+<div id="register" style="display:none">
+<input type="text" placeholder="Username">
+<input type="email" placeholder="Email address">
+<input type="password" placeholder="Create password">
+<button onclick="showMessage('Registration system coming soon!')">
+Register
+</button>
+<button class="secondary" onclick="showLogin()">
+Back to Login
+</button>
+</div>
+
+<p class="message" id="message"></p>
+
+</div>
+
+<script>
+function showRegister() {
+  document.getElementById("login").style.display = "none";
+  document.getElementById("register").style.display = "block";
+  document.getElementById("message").textContent = "";
+}
+
+function showLogin() {
+  document.getElementById("register").style.display = "none";
+  document.getElementById("login").style.display = "block";
+  document.getElementById("message").textContent = "";
+}
+
+function showMessage(text) {
+  document.getElementById("message").textContent = text;
+}
+</script>
+</body>
+</html>
